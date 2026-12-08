@@ -143,27 +143,27 @@ require __DIR__ . '/../includes/header.php';
 
     </form>
 
-    <div class="table-responsive">
+    <div class="table-responsive sip-table-mobile-wrap">
 
-        <table class="sip-table">
+        <table class="sip-table sip-table-pastel sip-table-mobile" role="table" aria-label="Riwayat Nilai">
 
-            <thead>
-                <tr>
-                    <th>Siswa</th>
-                    <th>Mata pelajaran</th>
-                    <th>Angka</th>
-                    <th>Huruf</th>
-                    <th>Tanggal</th>
-                    <th style="width:90px;text-align:center;">Aksi</th>
+            <thead role="rowgroup">
+                <tr role="row">
+                    <th scope="col" role="columnheader">Siswa</th>
+                    <th scope="col" role="columnheader">Mata pelajaran</th>
+                    <th scope="col" role="columnheader">Angka</th>
+                    <th scope="col" role="columnheader">Huruf</th>
+                    <th scope="col" role="columnheader">Tanggal</th>
+                    <th scope="col" role="columnheader" style="width:90px;text-align:center;">Aksi</th>
                 </tr>
             </thead>
 
-            <tbody>
+            <tbody role="rowgroup">
 
                 <?php if (empty($daftarNilai)): ?>
 
-                    <tr>
-                        <td colspan="6" class="text-center text-muted py-4">
+                    <tr role="row">
+                        <td role="cell" colspan="6" class="text-center text-muted py-4">
                             <?= (
                                 $search !== '' ||
                                 $mapelFilter !== '' ||
@@ -178,25 +178,30 @@ require __DIR__ . '/../includes/header.php';
 
                     <?php foreach ($daftarNilai as $row): ?>
 
-                        <tr>
+                        <tr class="sip-table-record" role="row">
 
-                            <td>
+                            <td role="cell">
+                                <span class="sip-table-field-label" aria-hidden="true">Siswa</span>
                                 <?= e($row['nama_siswa']) ?>
                             </td>
 
-                            <td class="fw-semibold text-dark">
+                            <td class="fw-semibold text-dark" role="cell">
+                                <span class="sip-table-field-label" aria-hidden="true">Mata pelajaran</span>
                                 <?= e($row['mata_pelajaran']) ?>
                             </td>
 
-                            <td>
+                            <td role="cell">
+                                <span class="sip-table-field-label" aria-hidden="true">Angka</span>
                                 <?= (int) $row['nilai_angka'] ?>
                             </td>
 
-                            <td>
+                            <td role="cell">
+                                <span class="sip-table-field-label" aria-hidden="true">Huruf</span>
                                 <?= e($row['nilai_huruf']) ?>
                             </td>
 
-                            <td>
+                            <td role="cell">
+                                <span class="sip-table-field-label" aria-hidden="true">Tanggal</span>
                                 <?= e(formatHariTanggalIndo(
                                     $row['tanggal_penilaian'],
                                     false,
@@ -204,7 +209,7 @@ require __DIR__ . '/../includes/header.php';
                                 )) ?>
                             </td>
 
-                            <td class="text-center">
+                            <td class="text-center sip-table-record-action" role="cell">
 
                                 <div class="dropdown">
 
@@ -213,9 +218,10 @@ require __DIR__ . '/../includes/header.php';
                                         type="button"
                                         data-bs-toggle="dropdown"
                                         aria-expanded="false"
-                                        aria-label="Menu aksi"
+                                        aria-label="Menu aksi untuk <?= e($row['nama_siswa'] . ' - ' . $row['mata_pelajaran']) ?>"
                                     >
-                                        &bull;&bull;&bull;
+                                        <span class="sip-table-action-icon" aria-hidden="true">&bull;&bull;&bull;</span>
+                                        <span class="sip-table-field-label" aria-hidden="true">Aksi</span>
                                     </button>
 
                                     <ul class="dropdown-menu dropdown-menu-end shadow-sm border" style="border-radius:12px;">

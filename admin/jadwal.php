@@ -118,29 +118,29 @@ require __DIR__ . '/../includes/header.php';
   </form>
 
   <!-- Tabel Jadwal -->
-  <div class="table-responsive">
+  <div class="table-responsive sip-table-mobile-wrap">
 
-    <table class="sip-table">
+    <table class="sip-table sip-table-pastel sip-table-mobile sip-table-jadwal" role="table" aria-label="Jadwal">
 
-      <thead>
-        <tr>
-          <th>Hari / Tanggal</th>
-          <th>Jam</th>
-          <th>Mata Pelajaran</th>
-          <th>Layanan</th>
-          <th>Tentor</th>
-          <th>Daftar Siswa</th>
-          <th>Lokasi</th>
-          <th style="width:90px;text-align:center;">Aksi</th>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">Hari / Tanggal</th>
+          <th scope="col" role="columnheader">Jam</th>
+          <th scope="col" role="columnheader">Mata Pelajaran</th>
+          <th scope="col" role="columnheader">Layanan</th>
+          <th scope="col" role="columnheader">Tentor</th>
+          <th scope="col" role="columnheader">Daftar Siswa</th>
+          <th scope="col" role="columnheader">Lokasi</th>
+          <th scope="col" role="columnheader" style="width:90px;text-align:center;">Aksi</th>
         </tr>
       </thead>
 
-      <tbody>
+      <tbody role="rowgroup">
 
         <?php if (empty($daftarJadwal)): ?>
 
-          <tr>
-            <td colspan="8"
+          <tr role="row">
+            <td role="cell" colspan="8"
                 class="text-center text-muted py-4">
 
               <?= (
@@ -159,20 +159,23 @@ require __DIR__ . '/../includes/header.php';
 
           <?php foreach ($daftarJadwal as $row): ?>
 
-            <tr>
+            <tr class="sip-table-record" role="row">
 
               <!-- Hari dan tanggal -->
-              <td>
+              <td role="cell">
+                <span class="sip-table-field-label" aria-hidden="true">Hari / Tanggal</span>
                 <?= e(formatHariTanggalIndo($row['hari'], true, false)) ?>
               </td>
 
               <!-- Jam -->
-              <td class="fw-semibold text-dark">
+              <td class="fw-semibold text-dark" role="cell">
+                <span class="sip-table-field-label" aria-hidden="true">Jam</span>
                 <?= e(formatJam($row['jam'])) ?>
               </td>
 
               <!-- Mata pelajaran -->
-              <td>
+              <td role="cell">
+                <span class="sip-table-field-label" aria-hidden="true">Mata Pelajaran</span>
                 <strong><?= e($row['nama_program']) ?></strong>
                 <small class="d-block text-muted">
                   <?= e($row['jenjang']) ?>
@@ -180,7 +183,8 @@ require __DIR__ . '/../includes/header.php';
               </td>
 
               <!-- Jenis layanan -->
-              <td>
+              <td role="cell">
+                <span class="sip-table-field-label" aria-hidden="true">Layanan</span>
                 <?php if (($row['jenis_layanan'] ?? '') === 'Reguler'): ?>
 
                   <span class="badge bg-primary">
@@ -201,12 +205,14 @@ require __DIR__ . '/../includes/header.php';
               </td>
 
               <!-- Nama tentor -->
-              <td>
+              <td role="cell">
+                <span class="sip-table-field-label" aria-hidden="true">Tentor</span>
                 <?= e($row['nama_tentor']) ?>
               </td>
 
               <!-- Daftar siswa -->
-              <td style="min-width:180px;">
+              <td class="sip-table-students" role="cell">
+                <span class="sip-table-field-label" aria-hidden="true">Daftar Siswa</span>
 
                 <?php if (!empty($row['daftar_siswa'])): ?>
 
@@ -235,12 +241,13 @@ require __DIR__ . '/../includes/header.php';
               </td>
 
               <!-- Lokasi -->
-              <td>
+              <td role="cell">
+                <span class="sip-table-field-label" aria-hidden="true">Lokasi</span>
                 <?= e($row['lokasi']) ?>
               </td>
 
               <!-- Aksi -->
-              <td class="text-center">
+              <td class="text-center sip-table-record-action" role="cell">
 
                 <div class="dropdown">
 
@@ -249,9 +256,10 @@ require __DIR__ . '/../includes/header.php';
                     type="button"
                     data-bs-toggle="dropdown"
                     aria-expanded="false"
-                    aria-label="Menu aksi"
+                    aria-label="Menu aksi untuk <?= e($row['nama_program'] . ' - ' . formatHariTanggalIndo($row['hari'], true, false)) ?>"
                   >
-                    &bull;&bull;&bull;
+                    <span class="sip-table-action-icon" aria-hidden="true">&bull;&bull;&bull;</span>
+                    <span class="sip-table-field-label" aria-hidden="true">Aksi</span>
                   </button>
 
                   <ul class="dropdown-menu dropdown-menu-end shadow-sm border"

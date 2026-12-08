@@ -2,7 +2,73 @@
  * SIPOSITIVE - Client Side Script
  */
 
+// Script ini dimuat setelah konten halaman. Kartu di bawah layar menunggu guliran.
+function animateCards() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const cards = document.querySelectorAll('.sip-content .sip-stat-card, .sip-content .sip-card');
+  const observer = 'IntersectionObserver' in window
+    ? new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('sip-enter');
+          observer.unobserve(entry.target);
+        }
+      })
+    : null;
+
+  let delay = 40;
+  for (const card of cards) {
+    const bounds = card.getBoundingClientRect();
+    if (observer && (bounds.top >= window.innerHeight || bounds.bottom <= 0)) {
+      observer.observe(card);
+      continue;
+    }
+
+    card.style.setProperty('--sip-enter-delay', delay + 'ms');
+    card.classList.add('sip-enter');
+    delay = Math.min(delay + 40, 240);
+  }
+}
+
+animateCards();
+
 document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-flash-alert]').forEach(alert => {
+    function dismissWhenIdle() {
+      if (!alert.isConnected) return;
+
+      if (alert.matches(':hover, :focus-within')) {
+        window.setTimeout(dismissWhenIdle, 5000);
+        return;
+      }
+
+      if (window.bootstrap?.Alert) {
+        window.bootstrap.Alert.getOrCreateInstance(alert).close();
+      } else {
+        alert.remove();
+      }
+    }
+
+    window.setTimeout(dismissWhenIdle, 5000);
+  });
+
+  // Menu aksi mengikuti tombol tanpa terpotong area gulir tabel.
+  document.querySelectorAll('.table-responsive [data-bs-toggle="dropdown"]').forEach(button => {
+    window.bootstrap?.Dropdown.getOrCreateInstance(button, {
+      boundary: 'viewport',
+      popperConfig: { strategy: 'fixed' }
+    });
+
+    // Transform saat kartu masuk dapat mengubah acuan posisi menu fixed.
+    button.addEventListener('show.bs.dropdown', () => {
+      const card = button.closest('.sip-enter');
+      card?.getAnimations().forEach(animation => {
+        if (animation.animationName === 'sip-enter') animation.finish();
+      });
+    });
+  });
+
   // 1. Mobile Sidebar Drawer
   const toggleBtn = document.getElementById('sidebarToggleBtn');
   const sidebar = document.getElementById('sipSidebar');
