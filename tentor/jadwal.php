@@ -103,25 +103,25 @@ require __DIR__ . '/../includes/header.php';
 
     </form>
 
-    <div class="table-responsive">
-        <table class="sip-table">
+    <div class="table-responsive sip-table-mobile-wrap">
+        <table class="sip-table sip-table-pastel sip-table-mobile" role="table" aria-label="Jadwal Mengajar">
 
-            <thead>
-                <tr>
-                    <th>Hari / tanggal</th>
-                    <th>Jam</th>
-                    <th>Program</th>
-                    <th>Tentor</th>
-                    <th>Lokasi</th>
+            <thead role="rowgroup">
+                <tr role="row">
+                    <th scope="col" role="columnheader">Hari / tanggal</th>
+                    <th scope="col" role="columnheader">Jam</th>
+                    <th scope="col" role="columnheader">Program</th>
+                    <th scope="col" role="columnheader">Tentor</th>
+                    <th scope="col" role="columnheader">Lokasi</th>
                 </tr>
             </thead>
 
-            <tbody>
+            <tbody role="rowgroup">
 
                 <?php if (empty($daftarJadwal)): ?>
 
-                    <tr>
-                        <td colspan="5" class="text-center text-muted py-4">
+                    <tr role="row">
+                        <td role="cell" colspan="5" class="text-center text-muted py-4">
                             <?= ($search !== '' || $programFilter > 0)
                                 ? 'Jadwal mengajar tidak ditemukan.'
                                 : 'Belum ada jadwal mengajar yang ditugaskan kepada Anda.' ?>
@@ -131,26 +131,31 @@ require __DIR__ . '/../includes/header.php';
                 <?php else: ?>
 
                     <?php foreach ($daftarJadwal as $row): ?>
-                        <tr>
-                            <td>
+                        <tr class="sip-table-record" role="row">
+                            <td role="cell">
+                                <span class="sip-table-field-label" aria-hidden="true">Hari / tanggal</span>
                                 <?= e(formatHariTanggalIndo($row['hari'], true, false)) ?>
                             </td>
 
-                            <td class="fw-semibold text-dark">
+                            <td class="fw-semibold text-dark" role="cell">
+                                <span class="sip-table-field-label" aria-hidden="true">Jam</span>
                                 <?= e(formatJam($row['jam'])) ?>
                             </td>
 
-                            <td>
+                            <td role="cell">
+                                <span class="sip-table-field-label" aria-hidden="true">Program</span>
                                 <?= e($row['nama_program']) ?>
                                 &middot;
                                 <?= e($row['jenjang']) ?>
                             </td>
 
-                            <td>
+                            <td role="cell">
+                                <span class="sip-table-field-label" aria-hidden="true">Tentor</span>
                                 <?= e($row['nama_tentor']) ?>
                             </td>
 
-                            <td>
+                            <td role="cell">
+                                <span class="sip-table-field-label" aria-hidden="true">Lokasi</span>
                                 <?= e($row['lokasi']) ?>
                             </td>
                         </tr>

@@ -9,6 +9,11 @@ $roleLabel   = ($role === 'admin') ? 'Admin' : 'Tentor';
 $roleInitial = ($role === 'admin') ? 'AD' : 'TE';
 $displayName = $currentUser['nama_display'] ?? $roleLabel;
 $flash       = $auth->getFlash();
+$flashVariant = match ($flash['type'] ?? '') {
+    'error', 'danger' => 'danger',
+    'primary', 'secondary', 'success', 'warning', 'info', 'light', 'dark' => $flash['type'],
+    default => 'info',
+};
 ?>
 <!doctype html>
 <html lang="id">
@@ -20,7 +25,7 @@ $flash       = $auth->getFlash();
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=<?= filemtime(__DIR__ . '/../assets/css/style.css') ?>">
 </head>
 <body>
 <div class="sip-wrapper">
@@ -53,10 +58,11 @@ $flash       = $auth->getFlash();
       </div>
     </header>
 
+    <?php if ($flash): ?>
+      <div class="sip-flash-toast alert alert-<?= e($flashVariant) ?> alert-dismissible fade show mb-0" role="<?= in_array($flashVariant, ['danger', 'warning'], true) ? 'alert' : 'status' ?>" data-flash-alert>
+        <?= e($flash['message']) ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+      </div>
+    <?php endif; ?>
+
     <main class="sip-content">
-      <?php if ($flash): ?>
-        <div class="alert <?= $flash['type'] === 'success' ? 'alert-success' : 'alert-danger' ?> alert-dismissible fade show border-0 shadow-sm mb-4" role="alert" style="border-radius:12px;">
-          <?= e($flash['message']) ?>
-          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
-        </div>
-      <?php endif; ?>

@@ -115,7 +115,7 @@ function parseAndValidateNoHp(string $raw): array
 
 function redirectWithFlash(Auth $auth, string $url, string $type, string $message): void
 {
-    $auth->setFlash($type, $message);
+    $auth->setFlash(message: $message, type: $type);
     header('Location: ' . $url);
     exit;
 }

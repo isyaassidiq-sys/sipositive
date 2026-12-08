@@ -90,7 +90,7 @@ body {
   font-weight: 500;
   color: #1f2937;
   text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 .sip-nav-link:hover {
@@ -353,6 +353,69 @@ body {
   box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.1);
 }
 
+.sip-wrapper select.form-select {
+  padding-inline-end: 2.25rem;
+}
+
+/* Picker tetap mengikuti perilaku formulir bawaan browser. */
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  .sip-wrapper select:not([multiple], [size]),
+  .sip-wrapper select:not([multiple], [size])::picker(select) {
+    appearance: base-select;
+  }
+
+  .sip-wrapper select:not([multiple], [size]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-image: none;
+    padding-inline-end: 14px;
+  }
+
+  .sip-wrapper select:not([multiple], [size])::picker-icon {
+    flex-shrink: 0;
+    margin-inline-start: auto;
+  }
+
+  .sip-wrapper select:not([multiple], [size])::picker(select) {
+    inline-size: anchor-size(width);
+    max-inline-size: calc(100vw - 24px);
+    max-block-size: min(18rem, 50dvh);
+    margin-block: 4px;
+    padding-block: 4px;
+    overflow-y: auto;
+    background: var(--sip-white);
+    color: var(--sip-text);
+    border: 1px solid var(--bs-border-color, var(--sip-border));
+    border-radius: 12px;
+    box-shadow: var(--bs-box-shadow-sm);
+  }
+
+  .sip-wrapper select:not([multiple], [size]) option {
+    min-block-size: 40px;
+    padding: 8px 16px;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .sip-wrapper select:not([multiple], [size]) option:checked {
+    background: var(--sip-pink-bg);
+    color: var(--sip-red-hover);
+    font-weight: 600;
+  }
+
+  .sip-wrapper select:not([multiple], [size]) option:not(:disabled):hover,
+  .sip-wrapper select:not([multiple], [size]) option:not(:disabled):focus {
+    background: var(--bs-tertiary-bg);
+  }
+
+  .sip-wrapper select:not([multiple], [size]) option:focus-visible {
+    outline: 2px solid var(--sip-red);
+    outline-offset: -2px;
+  }
+}
+
 .sip-table {
   width: 100%;
   border-collapse: collapse;
@@ -367,6 +430,45 @@ body {
   border-bottom: 1px solid #eceef2;
   text-align: left;
   white-space: nowrap;
+}
+
+.sip-table-pastel thead th {
+  font-weight: 700;
+  border-bottom-color: #dfe4ec;
+}
+
+.sip-table-pastel thead th:first-child {
+  background-color: #e5ebf3;
+  color: #35465b;
+  border-top-left-radius: 8px;
+}
+
+.sip-table-pastel thead th:nth-child(2),
+.sip-table-pastel thead th:nth-child(6) {
+  background-color: #d5e7ff;
+  color: #234975;
+}
+
+.sip-table-pastel thead th:nth-child(3),
+.sip-table-pastel thead th:nth-child(7) {
+  background-color: #e8dcfb;
+  color: #563c7c;
+}
+
+.sip-table-pastel thead th:nth-child(4) {
+  background-color: #d4eee3;
+  color: #235848;
+}
+
+.sip-table-pastel thead th:nth-child(5) {
+  background-color: #f9e8bf;
+  color: #694818;
+}
+
+.sip-table-pastel thead th:last-child {
+  background-color: #f6dbe4;
+  color: #743548;
+  border-top-right-radius: 8px;
 }
 
 .sip-table tbody td {
@@ -626,5 +728,244 @@ textarea.sip-form-control {
   .sip-login-logo-circle img {
     width: 78px;
     height: 78px;
+  }
+}
+
+.sip-table-students {
+  min-width: 180px;
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .sip-table-jadwal :is(th, td) {
+    padding-inline: 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .sip-table-jadwal .sip-table-students {
+    min-width: 0;
+  }
+}
+
+.sip-table-field-label {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .sip-table-mobile-wrap {
+    overflow: visible;
+  }
+
+  .sip-table-mobile,
+  .sip-table-mobile tbody {
+    display: block;
+  }
+
+  .sip-table-mobile thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .sip-table-mobile tbody > tr {
+    display: grid;
+  }
+
+  .sip-table-record {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--sip-border);
+  }
+
+  .sip-table-mobile .sip-table-record > td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sip-table-record .sip-table-field-label {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--sip-muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .sip-table-record .sip-table-record-action {
+    grid-column: 2;
+    align-self: end;
+    justify-self: end;
+  }
+
+  .sip-table-record-action :is(.sip-dots-btn, .btn) {
+    min-width: 64px;
+    min-height: 44px;
+    background-color: #f6dbe4;
+    font-size: 14px;
+    letter-spacing: normal;
+  }
+
+  .sip-table-record-action .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-color: transparent;
+    color: #743548;
+  }
+
+  .sip-table-record-action .sip-table-field-label {
+    margin: 0;
+    color: #743548;
+  }
+
+  .sip-table-mobile.table-hover .sip-table-record > td {
+    box-shadow: none;
+  }
+
+  .sip-account-reset-action .btn {
+    max-width: 100%;
+    padding-inline: 8px;
+    white-space: normal;
+  }
+
+  .sip-account-reset-row > td {
+    display: block;
+    min-width: 0;
+    padding: 0 0 12px;
+  }
+
+  .sip-table-action-icon {
+    display: none;
+  }
+}
+
+.sip-flash-toast {
+  --sip-toast-offset: -8px;
+  position: fixed;
+  inset-block-start: calc(var(--sip-header-h) + 12px);
+  inset-inline-end: clamp(12px, 3vw, 28px);
+  z-index: 1030;
+  width: min(25rem, calc(100% - 24px));
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgb(17 24 39 / 0.12);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767.98px) {
+  .sip-flash-toast {
+    --sip-toast-offset: 8px;
+    inset-block-start: auto;
+    inset-block-end: calc(12px + env(safe-area-inset-bottom, 0px));
+    inset-inline: 12px;
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sip-flash-toast.fade {
+    transition: opacity 180ms ease-in, transform 180ms ease-in;
+  }
+
+  .sip-flash-toast.show {
+    animation: sip-flash-in 220ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .sip-flash-toast:not(.show) {
+    transform: translateY(var(--sip-toast-offset));
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 110ms;
+  }
+
+  .sip-content .sip-page-header,
+  .sip-content .sip-enter {
+    animation: sip-enter 250ms cubic-bezier(0.2, 0, 0, 1) backwards;
+    animation-delay: var(--sip-enter-delay, 0ms);
+  }
+
+  .sip-content .sip-enter:has(.sip-table) {
+    animation-duration: 220ms;
+  }
+
+  .sip-nav-link.active {
+    animation: sip-nav-active 180ms ease-out;
+  }
+
+  .sip-wrapper .btn,
+  .sip-dots-btn,
+  #confirmDeleteModal .btn {
+    transition: color 150ms ease, background-color 150ms ease,
+      border-color 150ms ease, translate 150ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .sip-wrapper .btn:not(:disabled):not(.disabled):hover,
+    .sip-dots-btn:hover,
+    #confirmDeleteModal .btn:hover {
+      translate: 0 -2px;
+    }
+  }
+
+  .modal.fade .modal-dialog {
+    transform: scale(0.97);
+    transition: transform 200ms ease-out;
+  }
+
+  .modal.show .modal-dialog {
+    transform: none;
+  }
+
+  .modal.fade {
+    transition: opacity 200ms ease;
+  }
+
+  @supports (animation-timeline: scroll()) and (animation-range: 0px 32px) {
+    .sip-topbar {
+      animation: sip-topbar-scroll auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 32px;
+    }
+  }
+}
+
+@keyframes sip-flash-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--sip-toast-offset));
+  }
+}
+
+@keyframes sip-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes sip-nav-active {
+  from {
+    background-color: transparent;
+  }
+}
+
+@keyframes sip-topbar-scroll {
+  from {
+    box-shadow: 0 5px 16px rgb(17 24 39 / 0);
+  }
+
+  to {
+    box-shadow: 0 5px 16px rgb(17 24 39 / 0.12);
   }
 }

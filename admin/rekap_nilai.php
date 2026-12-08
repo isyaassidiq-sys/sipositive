@@ -64,37 +64,50 @@ require __DIR__ . '/../includes/header.php';
     </div>
   </form>
 
-  <div class="table-responsive">
-    <table class="sip-table">
-      <thead>
-        <tr>
-          <th>Siswa</th>
-          <th>Mata pelajaran</th>
-          <th>Angka</th>
-          <th>Huruf</th>
-          <th>Tanggal</th>
-          <th style="width:90px;text-align:center;">Aksi</th>
+  <div class="table-responsive sip-table-mobile-wrap">
+    <table class="sip-table sip-table-pastel sip-table-mobile" role="table" aria-label="Rekap Nilai">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">Siswa</th>
+          <th scope="col" role="columnheader">Mata pelajaran</th>
+          <th scope="col" role="columnheader">Angka</th>
+          <th scope="col" role="columnheader">Huruf</th>
+          <th scope="col" role="columnheader">Tanggal</th>
+          <th scope="col" role="columnheader" style="width:90px;text-align:center;">Aksi</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody role="rowgroup">
         <?php if (empty($daftarNilai)): ?>
-          <tr>
-            <td colspan="6" class="text-center text-muted py-4">
+          <tr role="row">
+            <td role="cell" colspan="6" class="text-center text-muted py-4">
               <?= ($search !== '' || $mapelFilter !== '' || $hurufFilter !== '') ? 'Data nilai tidak ditemukan untuk filter tersebut.' : 'Belum ada data nilai yang dimasukkan tentor.' ?>
             </td>
           </tr>
         <?php else: ?>
           <?php foreach ($daftarNilai as $row): ?>
-            <tr>
-              <td>
+            <tr class="sip-table-record" role="row">
+              <td role="cell">
+                <span class="sip-table-field-label" aria-hidden="true">Siswa</span>
                 <div class="fw-medium text-dark"><?= e($row['nama_siswa']) ?></div>
                 <div class="text-muted small">Kelas <?= e($row['kelas']) ?></div>
               </td>
-              <td class="fw-semibold text-dark"><?= e($row['mata_pelajaran']) ?></td>
-              <td><?= (int) $row['nilai_angka'] ?></td>
-              <td><?= e($row['nilai_huruf']) ?></td>
-              <td><?= e(formatHariTanggalIndo($row['tanggal_penilaian'], false, true)) ?></td>
-              <td class="text-center">
+              <td class="fw-semibold text-dark" role="cell">
+                <span class="sip-table-field-label" aria-hidden="true">Mata pelajaran</span>
+                <?= e($row['mata_pelajaran']) ?>
+              </td>
+              <td role="cell">
+                <span class="sip-table-field-label" aria-hidden="true">Angka</span>
+                <?= (int) $row['nilai_angka'] ?>
+              </td>
+              <td role="cell">
+                <span class="sip-table-field-label" aria-hidden="true">Huruf</span>
+                <?= e($row['nilai_huruf']) ?>
+              </td>
+              <td role="cell">
+                <span class="sip-table-field-label" aria-hidden="true">Tanggal</span>
+                <?= e(formatHariTanggalIndo($row['tanggal_penilaian'], false, true)) ?>
+              </td>
+              <td class="text-center sip-table-record-action" role="cell">
                 <a href="nilai_detail.php?id=<?= (int) $row['id_nilai'] ?>" class="btn btn-sm btn-sip-outline px-3">Detail</a>
               </td>
             </tr>

@@ -91,35 +91,42 @@ require __DIR__ . '/../includes/header.php';
         akun melalui tombol Reset Password.
     </p>
 
-    <div class="table-responsive">
-        <table class="table table-hover align-middle">
-            <thead>
-                <tr>
-                    <th>No.</th>
-                    <th>ID Akun</th>
-                    <th>Nama Pengguna</th>
-                    <th>Username</th>
-                    <th>Role</th>
-                    <th>Aksi</th>
+    <div class="table-responsive sip-table-mobile-wrap">
+        <table class="table table-hover align-middle sip-table-pastel sip-table-mobile" role="table" aria-label="Daftar Akun Pengguna">
+            <thead role="rowgroup">
+                <tr role="row">
+                    <th scope="col" role="columnheader">No.</th>
+                    <th scope="col" role="columnheader">ID Akun</th>
+                    <th scope="col" role="columnheader">Nama Pengguna</th>
+                    <th scope="col" role="columnheader">Username</th>
+                    <th scope="col" role="columnheader">Role</th>
+                    <th scope="col" role="columnheader">Aksi</th>
                 </tr>
             </thead>
 
-            <tbody>
+            <tbody role="rowgroup">
                 <?php if (empty($daftarAkun)): ?>
-                    <tr>
-                        <td colspan="6" class="text-center text-muted">
+                    <tr role="row">
+                        <td role="cell" colspan="6" class="text-center text-muted">
                             Belum ada akun pengguna.
                         </td>
                     </tr>
                 <?php else: ?>
 
                     <?php foreach ($daftarAkun as $index => $akun): ?>
-                        <tr>
-                            <td><?= $index + 1 ?></td>
+                        <tr class="sip-table-record" role="row">
+                            <td role="cell">
+                                <span class="sip-table-field-label" aria-hidden="true">No.</span>
+                                <?= $index + 1 ?>
+                            </td>
 
-                            <td><?= (int) $akun['id_akun'] ?></td>
+                            <td role="cell">
+                                <span class="sip-table-field-label" aria-hidden="true">ID Akun</span>
+                                <?= (int) $akun['id_akun'] ?>
+                            </td>
 
-                            <td>
+                            <td role="cell">
+                                <span class="sip-table-field-label" aria-hidden="true">Nama Pengguna</span>
                                 <?= e(
                                     $akun['nama_tentor']
                                     ?? (
@@ -130,29 +137,34 @@ require __DIR__ . '/../includes/header.php';
                                 ) ?>
                             </td>
 
-                            <td>
+                            <td role="cell">
+                                <span class="sip-table-field-label" aria-hidden="true">Username</span>
                                 <strong><?= e($akun['username']) ?></strong>
                             </td>
 
-                            <td>
+                            <td role="cell">
+                                <span class="sip-table-field-label" aria-hidden="true">Role</span>
                                 <span class="badge text-bg-<?= strtolower($akun['role']) === 'admin' ? 'danger' : 'primary' ?>">
                                     <?= e(ucfirst($akun['role'])) ?>
                                 </span>
                             </td>
 
-                            <td>
+                            <td class="sip-table-record-action sip-account-reset-action" role="cell">
                                 <button
                                     type="button"
                                     class="btn btn-sm btn-outline-danger"
                                     data-bs-toggle="collapse"
-                                    data-bs-target="#reset<?= (int) $akun['id_akun'] ?>">
+                                    data-bs-target="#reset<?= (int) $akun['id_akun'] ?>"
+                                    aria-controls="reset<?= (int) $akun['id_akun'] ?>"
+                                    aria-expanded="false"
+                                    aria-label="Reset Password untuk <?= e($akun['username']) ?>">
                                     Reset Password
                                 </button>
                             </td>
                         </tr>
 
-                        <tr class="collapse" id="reset<?= (int) $akun['id_akun'] ?>">
-                            <td colspan="6">
+                        <tr class="collapse sip-account-reset-row" role="row" id="reset<?= (int) $akun['id_akun'] ?>">
+                            <td role="cell" colspan="6">
                                 <div class="p-3 bg-light rounded">
                                     <h6 class="fw-bold">
                                         Reset Password:
